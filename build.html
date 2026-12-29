@@ -3,20 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Build and run — OpenSillicon</title>
+  <meta name="description" content="Build Fossa64 from source on an x86_64 Linux host and boot a live ISO or a persistent disk in QEMU.">
+  <title>Fossa64 — Build and run</title>
+  <link rel="icon" type="image/png" href="assets/fossa64.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="detail">
-  <header><h1>OpenSillicon</h1><p><a href="index.html">home</a></p></header>
+<body id="top">
+  <header>
+    <a class="mark" href="index.html" aria-label="Fossa64 home">┌──
+├─ossa64</a>
+    <nav aria-label="Main">
+      <a href="about.html">Overview</a>
+      <a href="build.html" aria-current="page">Build</a>
+      <a href="screenshot.html">Screenshots</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/uriyovsiannikov/fossa64">GitHub</a>
+    </nav>
+  </header>
   <main>
-    <section class="copy" id="build">
-      <h2>Build and run</h2>
-      <p>On a Linux x86_64 host with GCC, GNU binutils, GNU Make, Python 3, QEMU, OVMF and xorriso installed:</p>
-      <pre><code>make
-make run       # UEFI QEMU, serial console
-make run-gui   # UEFI QEMU, graphical display</code></pre>
-      <p class="note">The normal boot profile expects a supported AHCI controller and a disk with SilliconFS as its root filesystem. Hardware support is evolving.</p>
+    <h1 id="build">Build and run</h1>
+    <p>Use an x86_64 Linux host with GCC, GNU binutils, GNU Make 4.3 or
+      newer, Python 3.10 or newer, Bash, standard Unix build tools,
+      <code>flock</code>, libpng development headers and <code>xorriso</code>.
+      For a virtual machine, install QEMU for x86_64 and OVMF firmware.</p>
+
+    <section id="live">
+      <h2>[<a href="#top">001</a>] Boot a live session</h2>
+      <pre class="commands"><code><span class="prompt">$</span> git clone https://github.com/uriyovsiannikov/fossa64.git
+<span class="prompt">$</span> cd fossa64
+<span class="prompt">$</span> make -j4 run-live</code></pre>
+      <p>QEMU boots the live ISO. At the <code>/%</code> prompt, run
+        <code>uname -a</code> or <code>ls /bin</code>. Run <code>poweroff</code> to
+        end the session. Changes to the live filesystem disappear on shutdown.</p>
+      <p>To build the image without launching QEMU, run <code>make live-iso</code>.
+        The result is <code>src/build/fossa64-live.iso</code>. The base build
+        needs no separate package checkout.</p>
+      <p>If Make cannot find OVMF, set the path to your firmware file.</p>
+      <pre class="commands"><code><span class="prompt">$</span> make run-live OVMF_CODE=/path/to/OVMF_CODE.fd</code></pre>
+    </section>
+
+    <section id="disk">
+      <h2>[<a href="#top">002</a>] Use a persistent disk</h2>
+      <p>In a fresh checkout, build a SilliconFS disk and start the graphical
+        QEMU window. The guest opens on the framebuffer console.</p>
+      <pre class="commands"><code><span class="prompt">$</span> make -j4 root
+<span class="prompt">$</span> make run-gui</code></pre>
+      <p><code>make run-gui</code> reuses <code>src/build/root.img</code>. An old
+        disk can still contain an earlier shell and boot logo. To see the latest
+        build without replacing that disk, use <code>make run-live</code>.</p>
+      <p>Back up any disk you want to keep. <code>make root</code> and the serial
+        target <code>make run</code> can rebuild the disk, and <code>make clean</code>
+        removes the build directory.</p>
+    </section>
+
+    <section id="ports">
+      <h2>[<a href="#top">003</a>] Build a package</h2>
+      <p>If you have the separate <code>fossa64-repo</code> checkout, place it next
+        to <code>fossa64</code>. From that repository, list the ports and build a
+        small package.</p>
+      <pre class="commands"><code><span class="prompt">$</span> cd ../fossa64-repo
+<span class="prompt">$</span> make list
+<span class="prompt">$</span> make fetch</code></pre>
+      <p>Package archives appear in <code>repo/_pkges/</code>. For an OS checkout
+        elsewhere, set <code>FOSSA64_SRC</code> in <code>local.mk</code>.</p>
+    </section>
+
+    <section id="desktop">
+      <h2>[<a href="#top">004</a>] Try Weston</h2>
+      <p>Run the optional desktop from the OS checkout. It uses fonts and
+        graphics libraries from the ports tree and downloads pinned sources
+        on the first build. Install Meson, Ninja, CMake, pkg-config, curl,
+        patch and <code>wayland-scanner</code> on the host.</p>
+      <pre class="commands"><code><span class="prompt">$</span> make run-weston FOSSA64_REPO=../fossa64-repo</code></pre>
+      <p><a href="screenshot.html#weston">View the Weston session</a></p>
     </section>
   </main>
+  <footer>
+    <span>© 2026 Fossa64 contributors</span>
+    <a href="https://github.com/uriyovsiannikov/fossa64/blob/main/LICENSE">BSD 2-Clause</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
