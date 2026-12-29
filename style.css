@@ -1,4 +1,4 @@
-/* One column, sized in terminal cells. */
+/* one column, sized in terminal cells */
 :root {
   color-scheme: light dark;
   --paper: #fff;
@@ -55,7 +55,7 @@ figcaption { margin-top: .5em; }
 figure + figure { margin-top: calc(2 * var(--line)); }
 time { white-space: nowrap; }
 
-/* The frame grows with the text. Its borders use the same type as the art. */
+/* the frame grows with the text. its borders use the same type as the art */
 .banner {
   overflow: hidden;
   padding: var(--line) 0;
