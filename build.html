@@ -58,10 +58,13 @@
 
     <section id="ports">
       <h2>[<a href="#top">003</a>] Build a package</h2>
-      <p>If you have the separate <code>fossa64-repo</code> checkout, place it next
-        to <code>fossa64</code>. From that repository, list the ports and build a
-        small package.</p>
-      <pre class="commands"><code><span class="prompt">$</span> cd ../fossa64-repo
+      <p>From the OS checkout, clone the
+        <a href="https://github.com/uriyovsiannikov/fossa64-repo">package repository</a>
+        alongside <code>fossa64</code>. List the ports and build the system
+        information utility shown in the console screenshot.</p>
+      <pre class="commands"><code><span class="prompt">$</span> cd ..
+<span class="prompt">$</span> git clone https://github.com/uriyovsiannikov/fossa64-repo.git
+<span class="prompt">$</span> cd fossa64-repo
 <span class="prompt">$</span> make list
 <span class="prompt">$</span> make fetch</code></pre>
       <p>Package archives appear in <code>repo/_pkges/</code>. For an OS checkout
