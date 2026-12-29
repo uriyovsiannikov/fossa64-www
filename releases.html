@@ -3,49 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Latest OpenSillicon project releases and updates.">
-  <title>News — OpenSillicon</title>
+  <meta name="description" content="Browse release tags, publication dates and source history for the Fossa64 project.">
+  <title>Fossa64 — Releases</title>
+  <link rel="icon" type="image/png" href="assets/fossa64.png">
   <link rel="stylesheet" href="style.css">
+  <script src="releases.js" defer></script>
 </head>
-<body class="detail">
-  <header><h1>OpenSillicon</h1><p><a href="index.html">home</a></p></header>
+<body id="top">
+  <header>
+    <a class="mark" href="index.html" aria-label="Fossa64 home">┌──
+├─ossa64</a>
+    <nav aria-label="Main">
+      <a href="about.html">Overview</a>
+      <a href="build.html">Build</a>
+      <a href="screenshot.html">Screenshots</a>
+      <a href="releases.html" aria-current="page">Releases</a>
+      <a href="https://github.com/uriyovsiannikov/fossa64">GitHub</a>
+    </nav>
+  </header>
   <main>
-    <section class="copy" id="news">
-      <h2>News</h2>
-      <p id="news-status" role="status">Loading project releases…</p>
-      <ol id="news-list"></ol>
-      <noscript><p>Enable JavaScript to load releases from GitHub.</p></noscript>
-      <p><a href="https://github.com/uriyovsiannikov/OpenSillicon/releases">All releases on GitHub</a></p>
+    <h1 id="news">Releases</h1>
+    <p>These tags link to release notes and available downloads. The archive
+      includes builds that predate the Fossa64 name.</p>
+    <p id="news-status" role="status"></p>
+    <ul id="news-list"></ul>
+    <noscript><p>The live list needs JavaScript. The release archive is also
+      available directly on GitHub.</p></noscript>
+    <p><a href="https://github.com/uriyovsiannikov/fossa64/releases">All releases on GitHub</a></p>
+
+    <section id="main">
+      <h2>[<a href="#top">001</a>] Development builds</h2>
+      <p>For the latest changes, browse the <a href="https://github.com/uriyovsiannikov/fossa64/commits/main/">commit log</a>
+        or <a href="https://github.com/uriyovsiannikov/fossa64/archive/refs/heads/main.zip">download the main branch</a>.
+        Follow the <a href="build.html">build guide</a> to try a live image.</p>
     </section>
   </main>
-  <script>
-    const status = document.querySelector('#news-status');
-    const list = document.querySelector('#news-list');
-
-    fetch('https://api.github.com/repos/uriyovsiannikov/OpenSillicon/releases?per_page=10', {
-      headers: { Accept: 'application/vnd.github+json' }
-    })
-      .then(response => {
-        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-        return response.json();
-      })
-      .then(releases => {
-        status.textContent = releases.length ? '' : 'No releases have been published yet.';
-        for (const release of releases) {
-          const item = document.createElement('li');
-          const link = document.createElement('a');
-          const date = document.createElement('time');
-          link.href = release.html_url;
-          link.textContent = release.name || release.tag_name;
-          date.dateTime = release.published_at;
-          date.textContent = ` — ${new Date(release.published_at).toLocaleDateString()}`;
-          item.append(link, date);
-          list.append(item);
-        }
-      })
-      .catch(() => {
-        status.textContent = 'Could not load news right now. You can browse releases on GitHub.';
-      });
-  </script>
+  <footer>
+    <span>© 2026 Fossa64 contributors</span>
+    <a href="https://github.com/uriyovsiannikov/fossa64/blob/main/LICENSE">BSD 2-Clause</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
