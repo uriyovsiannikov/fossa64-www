@@ -3,17 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Overview — OpenSillicon</title>
+  <meta name="description" content="Explore the Fossa64 kernel, native tools, filesystem, console and optional desktops.">
+  <title>Fossa64 — Overview</title>
+  <link rel="icon" type="image/png" href="assets/fossa64.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="detail">
-  <header><h1>OpenSillicon</h1><p><a href="index.html">home</a></p></header>
+<body id="top">
+  <header>
+    <a class="mark" href="index.html" aria-label="Fossa64 home">┌──
+├─ossa64</a>
+    <nav aria-label="Main">
+      <a href="about.html" aria-current="page">Overview</a>
+      <a href="build.html">Build</a>
+      <a href="screenshot.html">Screenshots</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/uriyovsiannikov/fossa64">GitHub</a>
+    </nav>
+  </header>
   <main>
-    <section class="copy" id="overview">
-      <h2>Overview</h2>
-      <p>OpenSillicon is an experimental unix-like operating system with a modular monolithic kernel and a native userspace. It boots through limine bootloader on uefi.</p>
-      <p>It includes preemptive multitasking, virtual memory, a VFS, a framebuffer terminal, native utilities, a TinyX graphical session, and developing network support.</p>
+    <h1 id="overview">System overview</h1>
+    <p>Fossa64 is an experimental Unix-like operating system for 64-bit x86
+      computers. It has a modular monolithic kernel, a native C library based
+      on musl, a shell and a set of small command-line tools.</p>
+
+    <section id="boot">
+      <h2>[<a href="#top">001</a>] From firmware to shell</h2>
+      <p>On a UEFI machine, Limine loads the kernel and the initial filesystem.
+        The kernel sets up virtual memory and scheduling, probes devices and
+        starts <code>init</code>. The first user session opens on the framebuffer
+        console.</p>
+      <pre class="commands">UEFI → Limine → kernel → init → sh</pre>
+      <p>The shell prompt shows your working directory. Try these commands in
+        a <a href="build.html">live session</a>.</p>
+      <pre class="commands"><code><span class="prompt">/%</span> uname -sm
+Fossa64 amd64
+<span class="prompt">/%</span> cd usr
+<span class="prompt">/usr%</span> ls bin</code></pre>
+    </section>
+
+    <section id="kernel">
+      <h2>[<a href="#top">002</a>] Kernel and drivers</h2>
+      <p>The kernel provides preemptive multitasking, processes, virtual memory
+        and a virtual filesystem. SilliconFS stores the root filesystem.
+        <code>pciconf</code> lists PCI devices and <code>kldstat</code> shows loaded
+        modules.</p>
+      <p>Hardware support is still developing. The QEMU configuration uses a
+        Q35 machine, UEFI firmware and an emulated e1000 network adapter.</p>
+      <p>Read the <a href="https://github.com/uriyovsiannikov/fossa64/tree/main/src/kernel">kernel source</a> and
+        <a href="https://github.com/uriyovsiannikov/fossa64/tree/main/src/include">interface headers</a>.</p>
+    </section>
+
+    <section id="userspace">
+      <h2>[<a href="#top">003</a>] Userspace</h2>
+      <p>The runtime linker loads dynamically linked programs. A static rescue
+        shell is available if the normal shell cannot start. Utilities such as
+        <code>ps</code>, <code>cat</code> and <code>ls</code> ship with the base image.</p>
+      <p>Use <code>pkg</code> for additional software. The optional graphical
+        environments include TinyX with twm and a Weston session with
+        a Wayland terminal.</p>
+      <p>Browse the <a href="https://github.com/uriyovsiannikov/fossa64/tree/main/src/user">userspace source</a>
+        or see the <a href="screenshot.html">screenshots</a>.</p>
     </section>
   </main>
+  <footer>
+    <span>© 2026 Fossa64 contributors</span>
+    <a href="https://github.com/uriyovsiannikov/fossa64/blob/main/LICENSE">BSD 2-Clause</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
