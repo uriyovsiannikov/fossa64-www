@@ -42,7 +42,7 @@ h1, h2, h3, p, pre, figure, ul, ol { margin: 0; }
 h1, h2 { border-bottom: 1px solid; padding-bottom: .7em; }
 h1::before { content: "# "; color: var(--mark); }
 h3 { font-weight: bold; margin-top: var(--line); }
-section, .contents + section { margin-top: calc(2 * var(--line)); }
+section { margin-top: calc(2 * var(--line)); }
 p, figure, ul, ol, .commands { margin-top: var(--line); }
 ul, ol { padding-left: 2ch; }
 ul { list-style-type: "* "; }
@@ -124,7 +124,7 @@ h2 a:hover, h2 a:focus-visible { text-decoration: underline; }
   header { margin-bottom: var(--line); }
   .frame { padding: var(--line) 2ch 0; }
   .byline { font-size: .875em; }
-  .wordmark { font-size: min(3.2vw, 1em); line-height: 1.25; }
+  .wordmark { font-size: min(3.05vw, 1em); line-height: 1.25; margin-left: 0; }
   .dialogue { margin-top: var(--line); font-size: 1em; }
   .terminal { display: none; }
   .mascot { margin: 0 auto; }
