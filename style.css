@@ -50,7 +50,7 @@ ul { list-style-type: "* "; }
 .commands { padding-left: 2ch; white-space: pre-wrap; }
 .commands .prompt, .comment { color: var(--mark); }
 figure img { width: 100%; height: auto; display: block; }
-figure a { display: block; }
+figure > a { display: block; }
 figcaption { margin-top: .5em; }
 figure + figure { margin-top: calc(2 * var(--line)); }
 time { white-space: nowrap; }
