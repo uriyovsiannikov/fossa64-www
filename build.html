@@ -44,16 +44,16 @@
 
     <section id="disk">
       <h2>[<a href="#top">002</a>] Use a persistent disk</h2>
-      <p>In a fresh checkout, build a SilliconFS disk and start the graphical
-        QEMU window. The guest opens on the framebuffer console.</p>
-      <pre class="commands"><code><span class="prompt">$</span> make -j4 root
-<span class="prompt">$</span> make run-gui</code></pre>
-      <p><code>make run-gui</code> reuses <code>src/build/root.img</code>. An old
-        disk can still contain an earlier shell and boot logo. To see the latest
-        build without replacing that disk, use <code>make run-live</code>.</p>
-      <p>Back up any disk you want to keep. <code>make root</code> and the serial
-        target <code>make run</code> can rebuild the disk, and <code>make clean</code>
-        removes the build directory.</p>
+      <p>Start QEMU in a graphical window with <code>make run-gui</code> or
+        use the serial console with <code>make run</code>. Both commands create
+        <code>src/build/root.img</code> on first use and keep it across boots.</p>
+      <pre class="commands"><code><span class="prompt">$</span> make -j4 run-gui</code></pre>
+      <p>An old disk can still contain an earlier shell and boot logo.
+        To try the latest build without replacing that disk, use
+        <code>make run-live</code> or choose a new disk filename.</p>
+      <pre class="commands"><code><span class="prompt">$</span> make run-gui ROOT_IMAGE=src/build/second.img</code></pre>
+      <p>Back up any disk you want to keep. <code>make root</code> can rebuild
+        the selected disk and <code>make clean</code> removes the build directory.</p>
     </section>
 
     <section id="ports">
