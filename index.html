@@ -3,48 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OpenSillicon, a small x86_64 operating system built from the ground up.">
-  <title>OpenSillicon</title>
+  <meta name="description" content="Fossa64 is an experimental Unix-like operating system for x86_64. Build a live image, explore the kernel and userspace, or browse the releases.">
+  <title>Fossa64</title>
+  <link rel="icon" type="image/png" href="assets/fossa64.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
   <header>
-    <h1>OpenSillicon</h1>
-    <h2>An experimental operating system</h2>
-    <h2>(x86_64 · β)</h2>
-    <a href="assets/opensillicon-logo.png"><img class="logo" src="assets/opensillicon-logo.png" alt="OpenSillicon dolphin" width="150" height="100"></a>
+    <a class="mark" href="index.html" aria-label="Fossa64 home" aria-current="page">┌──
+├─ossa64</a>
+    <nav aria-label="Main">
+      <a href="about.html">Overview</a>
+      <a href="build.html">Build</a>
+      <a href="screenshot.html">Screenshots</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/uriyovsiannikov/fossa64">GitHub</a>
+    </nav>
   </header>
   <main>
-    <nav aria-label="Project resources">
-      <section>
-        <h2>Introduction</h2>
-        <p><a href="about.html">overview</a>, <a href="screenshot.html">screen shot</a>, <a href="assets/opensillicon-logo.png">logo</a></p>
-      </section>
-      <section>
-        <h2>Source code</h2>
-        <p><a href="https://github.com/uriyovsiannikov/OpenSillicon/archive/refs/heads/main.zip">download source archive</a>, <a href="build.html">build instructions</a>,<br>
-        <a href="https://github.com/uriyovsiannikov/OpenSillicon">browse the source</a>, <a href="https://github.com/uriyovsiannikov/OpenSillicon/commits/main/">history</a></p>
-      </section>
-      <section>
-        <h2>Build and run</h2>
-        <p><a href="build.html">building and running</a></p>
-      </section>
-      <section>
-        <h2>Development</h2>
-        <p><a href="https://github.com/uriyovsiannikov/OpenSillicon/issues">issues</a>, <a href="https://github.com/uriyovsiannikov/OpenSillicon/tree/main/tests">tests</a>, <a href="https://github.com/uriyovsiannikov/OpenSillicon/pulls">pull requests</a></p>
-      </section>
-      <section>
-        <h2>Related Resources</h2>
-        <p><a href="https://github.com/uriyovsiannikov/OpenSillicon/tree/main/kernel">kernel</a>, <a href="https://github.com/uriyovsiannikov/OpenSillicon/tree/main/user">userspace</a>, <a href="releases.html">releases</a>,<br>
-        <a href="https://github.com/uriyovsiannikov/OpenSillicon/tree/main/tools">build tools</a>, <a href="https://github.com/uriyovsiannikov/OpenSillicon/blob/main/LICENSE">BSD 2-Clause license</a>,<br>
-        <a href="https://github.com/uriyovsiannikov">github</a></p>
-      </section>
-    </nav>
+    <div class="banner">
+      <span class="corner top" aria-hidden="true">+</span>
+      <div class="frame">
+        <p class="byline">(by <a href="https://github.com/uriyovsiannikov">uriyovsiannikov</a>)</p>
+        <h1 class="wordmark" aria-label="Fossa64"> _____                       __  _  _
+|  ___|__  ___ ___  __ _    / /_| || |
+| |_ / _ \/ __/ __|/ _` |  | '_ \| || |_
+|  _| (_) \__ \__ \ (_| |  | (_) |__   _|
+|_|  \___/|___/___/\__,_|   \___/   |_|</h1>
+        <p class="intro">An experimental Unix-like operating system for x86_64.<br>
+          Built from the kernel up.</p>
+        <div class="dialogue" aria-hidden="true">
+          <pre class="terminal">.------------------------------------------.
+|  /% uname -sm                            |
+|  Fossa64 amd64                           |__
+|  /% <span class="cursor">█</span>                                    .-'
+'------------------------------------------'</pre>
+          <pre class="mascot">       .-.     .-.
+      ( ( `---' ) )
+       /  .   .  \
+      |   ( v )   |
+       \   `-'   /
+  .--.  /       \
+ / .-' /  /   \  \
+| |   (  |     |  )
+ \ `---\ |     | /
+  `----(_|_____|_)</pre>
+        </div>
+      </div>
+      <span class="corner bottom" aria-hidden="true">+</span>
+    </div>
+
+    <ul class="contents" aria-label="Contents">
+      <li><a href="#overview">Overview<i></i>[<span>001</span>]</a></li>
+      <li><a href="#build">Build and run<i></i>[<span>002</span>]</a></li>
+      <li><a href="#screenshots">Console and desktop<i></i>[<span>003</span>]</a></li>
+      <li><a href="#packages">Packages<i></i>[<span>004</span>]</a></li>
+      <li><a href="#source">Source code<i></i>[<span>005</span>]</a></li>
+      <li><a href="#development">Development<i></i>[<span>006</span>]</a></li>
+    </ul>
+
+    <section id="overview">
+      <h2>[<a href="#top">001</a>] Overview</h2>
+      <p>Fossa64 boots through UEFI into its own kernel and native userspace.
+        At the <code>/%</code> prompt, run <code>ps</code> to see which processes are
+        running or <code>ls /bin</code> to explore the base system.</p>
+      <p><a href="about.html">How the system fits together</a></p>
+    </section>
+
+    <section id="build">
+      <h2>[<a href="#top">002</a>] Build and run</h2>
+      <p>Start with a live image in QEMU. The live session runs in memory and
+        leaves your disk image alone.</p>
+      <pre class="commands"><code><span class="prompt">$</span> git clone https://github.com/uriyovsiannikov/fossa64.git
+<span class="prompt">$</span> cd fossa64
+<span class="prompt">$</span> make -j4 run-live</code></pre>
+      <p><a href="build.html">Host requirements and build instructions</a></p>
+    </section>
+
+    <section id="screenshots">
+      <h2>[<a href="#top">003</a>] Console and desktop</h2>
+      <p>See the <a href="screenshot.html#screenshot">framebuffer console</a> with
+        <code>fetch</code> and the <a href="screenshot.html#weston">Weston desktop</a>
+        running a Wayland terminal.</p>
+    </section>
+
+    <section id="packages">
+      <h2>[<a href="#top">004</a>] Packages</h2>
+      <p>The base image includes <code>pkg</code>. Use <code>pkg list -i</code> to see
+        installed packages. The separate <code>fossa64-repo</code> tree contains port
+        recipes, the archive builder and the repository server.</p>
+      <p><a href="build.html#ports">Building a package</a></p>
+    </section>
+
+    <section id="source">
+      <h2>[<a href="#top">005</a>] Source code</h2>
+      <p>Browse the <a href="https://github.com/uriyovsiannikov/fossa64/tree/main/src/kernel">kernel</a>,
+        <a href="https://github.com/uriyovsiannikov/fossa64/tree/main/src/user">userspace</a> and
+        <a href="https://github.com/uriyovsiannikov/fossa64/tree/main/src/tools">build tools</a> on GitHub, or
+        <a href="https://github.com/uriyovsiannikov/fossa64/archive/refs/heads/main.zip">download the source archive</a>.</p>
+      <p>Project code uses the <a href="https://github.com/uriyovsiannikov/fossa64/blob/main/LICENSE">BSD 2-Clause license</a>.
+        Third-party code retains its own licenses.</p>
+    </section>
+
+    <section id="development">
+      <h2>[<a href="#top">006</a>] Development</h2>
+      <p>Follow <a href="https://github.com/uriyovsiannikov/fossa64/commits/main/">recent commits</a> and
+        <a href="releases.html">releases</a>. To report a problem, open an
+        <a href="https://github.com/uriyovsiannikov/fossa64/issues">issue</a> with the commit ID, hardware or QEMU
+        command, and the relevant console output. Code changes go through
+        <a href="https://github.com/uriyovsiannikov/fossa64/pulls">pull requests</a>.</p>
+    </section>
   </main>
   <footer>
-    <p class="project-mark"><img src="assets/330px-UNIX_logo.svg.png" alt="UNIX — An Open Group Standard" width="125" height="51"></p>
-    <p>Copyright © 2026 OpenSillicon contributors.<br>
-    Comments and bug reports on <a href="https://github.com/uriyovsiannikov/OpenSillicon/issues">GitHub</a>.</p>
+    <span>© 2026 Fossa64 contributors</span>
+    <a href="https://github.com/uriyovsiannikov/fossa64/blob/main/LICENSE">BSD 2-Clause</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>
