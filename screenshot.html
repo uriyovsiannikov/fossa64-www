@@ -3,24 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Screen shot — OpenSillicon</title>
+  <meta name="description" content="Fossa64 in QEMU, from the framebuffer shell and fetch output to a Weston Wayland session.">
+  <title>Fossa64 — Screenshots</title>
+  <link rel="icon" type="image/png" href="assets/fossa64.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="detail">
-  <header><h1>OpenSillicon</h1><p><a href="index.html">home</a></p></header>
+<body id="top">
+  <header>
+    <a class="mark" href="index.html" aria-label="Fossa64 home">┌──
+├─ossa64</a>
+    <nav aria-label="Main">
+      <a href="about.html">Overview</a>
+      <a href="build.html">Build</a>
+      <a href="screenshot.html" aria-current="page">Screenshots</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/uriyovsiannikov/fossa64">GitHub</a>
+    </nav>
+  </header>
   <main>
-    <figure id="screenshot">
-      <img src="assets/desktop1.png" alt="OpenSillicon desktop">
-      <figcaption>OpenSillicon running TinyX, twm and xterm.</figcaption>
+    <h1 id="screenshot">Screenshots</h1>
+    <p>These are Fossa64 sessions in QEMU. Select an image to open it at
+      its original size.</p>
+
+    <figure id="console">
+      <a href="assets/console.png"><img src="assets/console.png" width="800" height="600"
+        alt="Fossa64 boot logo, shell prompt, uname output and the ASCII fossa drawn by fetch"></a>
+      <figcaption>[<a href="#console">001</a>] Framebuffer console, 800 × 600.
+        The <code>fetch</code> command comes from the optional
+        <a href="build.html#ports">package repository</a>.</figcaption>
     </figure>
-    <figure>
-      <img src="assets/desktop2.png" alt="OpenSillicon desktop screenshot 2">
-      <figcaption>OpenSillicon desktop with new font & wallpapers.</figcaption>
+
+    <figure id="weston">
+      <a href="assets/weston.png"><img src="assets/weston.png" width="1024" height="768" loading="lazy"
+        alt="Weston desktop with a Wayland terminal running uname and listing the contents of /usr/bin"></a>
+      <figcaption>[<a href="#weston">002</a>] Weston, 1024 × 768. This
+        <a href="build.html#desktop">live image</a> runs a Wayland terminal on
+        the Pixman software renderer.</figcaption>
     </figure>
-    <figure>
-      <img src="assets/desktop3.png" alt="OpenSillicon desktop screenshot 3">
-      <figcaption>OpenSillicon terminal (console) session.</figcaption>
-    </figure>
+
+    <p>Download the <a href="assets/fossa64.png">Fossa64 logo</a>.</p>
   </main>
+  <footer>
+    <span>© 2026 Fossa64 contributors</span>
+    <a href="https://github.com/uriyovsiannikov/fossa64/blob/main/LICENSE">BSD 2-Clause</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
